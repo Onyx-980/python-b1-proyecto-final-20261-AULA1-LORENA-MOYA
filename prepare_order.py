@@ -108,11 +108,40 @@ f.	Agregar productos: Utilizar la instancia la clase 'Order', del paso c y llama
 
 
 """
-#Write your code here
-from users import *
+from util.file_manager import CSVFileManager
+from util.converter import CashierConverter, CustomerConverter, ProductConverter
+from orders.order import Order
 
-    
+
 class PrepareOrder:
- #Write your code here
- pass
+    # Classe principal: carrega les dades i prepara la comanda.
 
+    def __init__(self):
+        # 1. Llegim els caixers del CSV i els convertim en objectes
+        df_cashiers = CSVFileManager("data/cashiers.csv").read()
+        self.cashiers = CashierConverter().convert(df_cashiers)
+
+        # 2. Llegim els clients
+        df_customers = CSVFileManager("data/customers.csv").read()
+        self.customers = CustomerConverter().convert(df_customers)
+
+        # 3. Llegim els productes
+               # 3. Llegim els productes: n'hi ha 4 fitxers, un per cada tipus.
+        # Els convertim indicant de quin tipus són i els ajuntem en una sola llista.
+        converter = ProductConverter()
+        df_hamburgers = CSVFileManager("data/hamburgers.csv").read()
+        df_sodas = CSVFileManager("data/sodas.csv").read()
+        df_drinks = CSVFileManager("data/drinks.csv").read()
+        df_happymeals = CSVFileManager("data/happyMeal.csv").read()
+
+        self.products = (converter.convert(df_hamburgers, "Hamburger")
+                         + converter.convert(df_sodas, "Soda")
+                         + converter.convert(df_drinks, "Drink")
+                         + converter.convert(df_happymeals, "HappyMeal"))
+
+# Això fa que el programa comenci quan executem el fitxer
+if __name__ == "__main__":
+    app = PrepareOrder()
+    CashierConverter().print(app.cashiers)
+    CustomerConverter().print(app.customers)
+    ProductConverter().print(app.products)
