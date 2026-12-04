@@ -190,10 +190,15 @@ class PrepareOrder:
             if more.lower() != 's':
                 break
 
-        # Mostrem la comanda completa amb el preu total
+ # Mostrem la comanda completa amb el preu total
         order.show()
 
- # Triem el caixer, el client i els productes, i mostrem la comanda per pantalla.
+
+# Això fa que el programa comenci quan executem el fitxer
+if __name__ == "__main__":
+    app = PrepareOrder()
+    # Comencem a preparar la comanda
+    app.prepare_order()
 
 
 # Això fa que el programa comenci quan executem el fitxer
