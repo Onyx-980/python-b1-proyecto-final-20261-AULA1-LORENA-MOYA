@@ -181,8 +181,15 @@ class PrepareOrder:
         # Mostrem la llista de productes que es poden vendre
         print("Llista de productes:")
         ProductConverter().print(self.products)
+        # Anem afegint productes fins que l'usuari digui que no
+        while True:
+            product = self.find_product()
+            order.add(product)
+            more = input("Vols afegir més productes? (s/n): ")
+            if more.lower() != 's':
+                break
 
-          # Mostrem la comanda completa amb el preu total
+        # Mostrem la comanda completa amb el preu total
         order.show()
 
 
