@@ -1,6 +1,6 @@
 """
 Ejercicio 1: Sistema de comida rápida
- 
+
 Implementar un paquete llamado ‘products' que tiene dos módulos: ‘food_package.py' y ‘product.py', con la siguiente estructura:
 
 products/
@@ -10,20 +10,20 @@ products/
 
 El módulo food_package.py contendrá una clase abstracta denominada 'FoodPackage' con dos funciones abstractas: 'def pack(self)  -> str ' y 'def material(self) -> str '. Esta clase nos permite crear un tipo específico de paquete o envoltura dependiendo del tipo de alimento a empacar, por ejemplo:
 
-Un vaso de soda puede ser empacado en un paquete tipo vaso y el material puede ser cartón. 
+Un vaso de soda puede ser empacado en un paquete tipo vaso y el material puede ser cartón.
 Una hamburguesa puede ser empacada en un paquete tipo envoltura de papel y el material puede ser aluminio.
 
 En el mismo módulo se deberán incluir las implementaciones concretas para cada una de las siguientes clases ‘Wrapping’, ‘Bottle’, ‘Glass’ y ‘Box’, es decir, estas deben implementar los métodos anteriores y devolver un valor. Por ejemplo, la clase ‘Wrapping’ se puede definir como:
 
-class Wrapping(FoodPackage):  
+class Wrapping(FoodPackage):
   def pack(self):
     return "Food Wrap Paper"
   def material(self):
-    return "Aluminium" 
+    return "Aluminium"
 
 El módulo 'product.py’ contendrá una clase abstracta denominada 'Product' con dos funciones abstractas: 'def type(self) -> str' y 'def foodPackage(self)-> FoodPackage. Esta clase nos permita crear un producto específico y relacionarlo con su tipo de empaque por ejemplo:
 
-Un producto con código de barras G1, es una soda Sprite cuyo precio es de 5 euros, pertenece al tipo Soda y puede ser empacado en un paquete tipo vaso y el material puede ser cartón. 
+Un producto con código de barras G1, es una soda Sprite cuyo precio es de 5 euros, pertenece al tipo Soda y puede ser empacado en un paquete tipo vaso y el material puede ser cartón.
 Un producto con código de barras H1, es una hamburguesa Bacon  cuyo precio es de 15 euros, pertenece al tipo Hamburger y puede ser empacado en un paquete un paquete tipo envoltura de papel y el material puede ser aluminio.
 
 En el mismo módulo se deberán incluir las implementaciones concretas para cada una de las clases ‘Hamburger’, ‘Soda’, ‘Drink’ y ‘HappyMeal’, es decir, de forma parecida al módulo anterior, estas deben implementar los métodos anteriores y devolver un valor. Por ejemplo, la clase ‘Hamburger’, se puede definir como:
@@ -35,7 +35,7 @@ class Hamburger(Product):
         return "Hamburger"
     def foodPackage(self) -> FoodPackage:
         return Wrapping()
-        
+
 Implementar un paquete llamado ‘users' que tiene un módulo ‘user.py', con la siguiente estructura:
 
 users/
@@ -44,7 +44,7 @@ users/
 
 El módulo 'user.py' contendrá una clase abstracta denominada ‘User’ que tiene un constructor por defecto para los siguientes datos 'def __init__(self, dni:str, name:str, age:int) ', con una función abstracta: 'def describe(self) '.
 
-Luego en el mismo módulo se deberán incluir las implementaciones concretas para cada una de las clases ‘Cashier’ y ‘Customer’, es decir, estas deben implementar los métodos anteriores y devolver un valor. Adicionalmente, estas clases se diferencian por los parámetros que reciben sus constructores, por tanto, debemos hacer uso de herencia para inicializar el constructor de la clase padre y agregar características propias a cada clase.  
+Luego en el mismo módulo se deberán incluir las implementaciones concretas para cada una de las clases ‘Cashier’ y ‘Customer’, es decir, estas deben implementar los métodos anteriores y devolver un valor. Adicionalmente, estas clases se diferencian por los parámetros que reciben sus constructores, por tanto, debemos hacer uso de herencia para inicializar el constructor de la clase padre y agregar características propias a cada clase.
 
 Implementar un paquete llamado 'util' que tiene dos módulos, denominados 'file_manager.py' y 'converter.py’, con la siguiente estructura:
 
@@ -67,13 +67,13 @@ sodas.csv: Información de los diferentes tipos de gaseosas.
 hamburgers.csv: Información de los diferentes tipos de hamburguesas.
 happyMeal.csv: Información de los diferentes tipos de happy meals.
 
-El módulo 'converter.py' contendrá una clase denominada ‘Converter’ con una función abstracta para convertir 
-las filas de un Data Frame en instancias de objetos. 
-La función sería ‘def convert(self, dataFrame, *args) -> list’. 
-Adicionalmente esta clase debe incluir un método que permite imprimir 
-la información de los objetos ‘def print(self, list)’. 
-En el mismo módulo se deberán incluir las implementaciones específicas 
-que permitan leer los archivos en formato CSV y convertir sus filas en objetos de cada clase 
+El módulo 'converter.py' contendrá una clase denominada ‘Converter’ con una función abstracta para convertir
+las filas de un Data Frame en instancias de objetos.
+La función sería ‘def convert(self, dataFrame, *args) -> list’.
+Adicionalmente esta clase debe incluir un método que permite imprimir
+la información de los objetos ‘def print(self, list)’.
+En el mismo módulo se deberán incluir las implementaciones específicas
+que permitan leer los archivos en formato CSV y convertir sus filas en objetos de cada clase
 utilizando los paquetes product y users.
 
 Implementar un paquete llamado 'orders' que tiene un módulo 'order.py', con la siguiente estructura:
@@ -84,19 +84,19 @@ orders/
 
 El módulo 'order.py' contendrá una clase denominada ‘Order’ con un constructor ‘def __init__(self, cashier:Cashier, customer:Customer):’, el cual permite inicializar la clase con los datos del cajero, del cliente y la lista de productos vacía por defecto. Además, debe incluir tres funciones para agregar productos, calcular el total de la orden solicitada y mostrar la información de la orden que está siendo procesada. Las funciones son ‘def add(self, product: Product)', ' def calculateTotal(self) -> float' y ‘def show(self)’, respectivamente.
 
-Finalmente tendremos una clase principal que se llamará ‘PrepareOrder’ en la cual se deberá realizar una implementación que permita integrar los diferentes módulos empleados para leer los archivos en formato CSV y convertirlos en objetos. La implementación de esta clase es libre, es decir, no indicaremos las funciones que debe contener, pero la funcionalidad de la clase debe permitir crear una opción de menú que permita buscar los clientes, los cajeros y los productos para finalmente crear una orden. 
+Finalmente tendremos una clase principal que se llamará ‘PrepareOrder’ en la cual se deberá realizar una implementación que permita integrar los diferentes módulos empleados para leer los archivos en formato CSV y convertirlos en objetos. La implementación de esta clase es libre, es decir, no indicaremos las funciones que debe contener, pero la funcionalidad de la clase debe permitir crear una opción de menú que permita buscar los clientes, los cajeros y los productos para finalmente crear una orden.
 
-Se sugiere utilizar los métodos de entrada de teclado para leer los datos del dni cajero, cliente e id de los productos. 
+Se sugiere utilizar los métodos de entrada de teclado para leer los datos del dni cajero, cliente e id de los productos.
 
 
 A grandes rasgos, la aplicación seguiría los siguientes pasos:
 
-1)	Leer archivos en formato csv: 
+1)	Leer archivos en formato csv:
 a.	Leer cada archivo en formato csv: Utilizar una instancia de la clase 'CSVFileManager' y llamar al método 'read()'.
 2)	Convertir a listas de objetos:
-a.	Convertir cajeros: Función creada por el alumno  
-b.	Convertir clientes: Función creada por el alumno 
-c.	Convertir productos: Función creada por el alumno 
+a.	Convertir cajeros: Función creada por el alumno
+b.	Convertir clientes: Función creada por el alumno
+c.	Convertir productos: Función creada por el alumno
 3)	Preparar Orden:
 a.	Buscar cajero por dni: Función creada por el alumno y debe devolver una instancia de tipo cajero.
 b.	Buscar cliente por dni. Función creada por el alumno y debe devolver una instancia de tipo cliente.
@@ -125,8 +125,7 @@ class PrepareOrder:
         df_customers = CSVFileManager("data/customers.csv").read()
         self.customers = CustomerConverter().convert(df_customers)
 
-        # 3. Llegim els productes
-               # 3. Llegim els productes: n'hi ha 4 fitxers, un per cada tipus.
+        # 3. Llegim els productes: n'hi ha 4 fitxers, un per cada tipus.
         # Els convertim indicant de quin tipus són i els ajuntem en una sola llista.
         converter = ProductConverter()
         df_hamburgers = CSVFileManager("data/hamburgers.csv").read()
@@ -139,9 +138,70 @@ class PrepareOrder:
                          + converter.convert(df_drinks, "Drink")
                          + converter.convert(df_happymeals, "HappyMeal"))
 
+    def find_cashier(self):
+        # Demana el DNI del caixer i el busca a la llista de caixers.
+        # Si no el troba, el torna a demanar.
+        while True:
+            dni = input("Introdueix DNI del caixer: ")
+            for cashier in self.cashiers:
+                if cashier.dni == dni:
+                    print(cashier.describe())
+                    return cashier
+            print("No s'ha trobat cap caixer amb aquest DNI. Torna-ho a provar.")
+
+    def find_customer(self):
+        # Demana el DNI del client i el busca a la llista de clients.
+        # Si no el troba, el torna a demanar.
+        while True:
+            dni = input("Introdueix DNI del client: ")
+            for customer in self.customers:
+                if customer.dni == dni:
+                    print(customer.describe())
+                    return customer
+            print("No s'ha trobat cap client amb aquest DNI. Torna-ho a provar.")
+
+    def find_product(self):
+        # Demana l'id del producte i el busca a la llista de productes.
+        # Si no el troba, el torna a demanar.
+        while True:
+            id = input("Introdueix id del producte: ")
+            for product in self.products:
+                if product.id == id:
+                    print(product.describe())
+                    return product
+            print("No s'ha trobat cap producte amb aquest id. Torna-ho a provar.")
+
+
+    def prepare_order(self):
+        # Prepara una comanda: demana caixer, client i productes.
+        cashier = self.find_cashier()
+        customer = self.find_customer()
+        order = Order(cashier, customer)
+
+        # Mostrem la llista de productes que es poden vendre
+        print("Llista de productes:")
+        ProductConverter().print(self.products)
+
+        # Anem afegint productes fins que l'usuari digui que no
+        while True:
+            product = self.find_product()
+            order.add(product)
+            more = input("Vols afegir més productes? (s/n): ")
+            if more.lower() != 's':
+                break
+
+        # Mostrem la comanda completa amb el preu total
+        order.show()
+
+ # Triem el caixer, el client i els productes, i mostrem la comanda per pantalla.
+
+
 # Això fa que el programa comenci quan executem el fitxer
 if __name__ == "__main__":
     app = PrepareOrder()
-    CashierConverter().print(app.cashiers)
-    CustomerConverter().print(app.customers)
-    ProductConverter().print(app.products)
+    # Mostrem per pantalla les llistes de caixers, clients i productes
+    # CashierConverter().print(app.cashiers)
+    # CustomerConverter().print(app.customers)
+    # ProductConverter().print(app.products)
+        # Comencem a preparar la comanda
+    app.prepare_order()
