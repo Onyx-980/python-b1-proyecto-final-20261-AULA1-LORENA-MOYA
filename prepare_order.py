@@ -67,7 +67,14 @@ sodas.csv: Información de los diferentes tipos de gaseosas.
 hamburgers.csv: Información de los diferentes tipos de hamburguesas.
 happyMeal.csv: Información de los diferentes tipos de happy meals.
 
-El módulo 'converter.py' contendrá una clase denominada ‘Converter’ con una función abstracta para convertir las filas de un Data Frame en instancias de objetos. La función sería ‘def convert(self, dataFrame, *args) -> list’. Adicionalmente esta clase debe incluir un método que permite imprimir la información de los objetos ‘def print(self, list)’. En el mismo módulo se deberán incluir las implementaciones específicas que permitan leer los archivos en formato CSV y convertir sus filas en objetos de cada clase utilizando los paquetes product y users.
+El módulo 'converter.py' contendrá una clase denominada ‘Converter’ con una función abstracta para convertir 
+las filas de un Data Frame en instancias de objetos. 
+La función sería ‘def convert(self, dataFrame, *args) -> list’. 
+Adicionalmente esta clase debe incluir un método que permite imprimir 
+la información de los objetos ‘def print(self, list)’. 
+En el mismo módulo se deberán incluir las implementaciones específicas 
+que permitan leer los archivos en formato CSV y convertir sus filas en objetos de cada clase 
+utilizando los paquetes product y users.
 
 Implementar un paquete llamado 'orders' que tiene un módulo 'order.py', con la siguiente estructura:
 
