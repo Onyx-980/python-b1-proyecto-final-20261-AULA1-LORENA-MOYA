@@ -164,7 +164,8 @@ class PrepareOrder:
         # Demana l'id del producte i el busca a la llista de productes.
         # Si no el troba, el torna a demanar.
         while True:
-            id = input("Introdueix id del producte: ")
+           # Passem el text a majúscules perquè trobi "h1" igual que "H1"
+            id = input("Introdueix id del producte: ").upper()
             for product in self.products:
                 if product.id == id:
                     print(product.describe())

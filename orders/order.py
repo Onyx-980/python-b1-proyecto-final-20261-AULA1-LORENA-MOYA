@@ -23,7 +23,7 @@ class Order:
         total = 0.0
         for product in self.products:
             total += product.price
-        return total
+        return round(total, 2)  # Retorna el total amb 2 decimals
 
     def show(self):
         # Mostra tota la informació de la comanda: client, caixer,
