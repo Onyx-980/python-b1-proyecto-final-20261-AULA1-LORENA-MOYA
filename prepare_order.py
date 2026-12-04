@@ -182,31 +182,17 @@ class PrepareOrder:
         print("Llista de productes:")
         ProductConverter().print(self.products)
 
-        # Anem afegint productes fins que l'usuari digui que no
-        while True:
-            product = self.find_product()
-            order.add(product)
-            more = input("Vols afegir més productes? (s/n): ")
-            if more.lower() != 's':
-                break
-
- # Mostrem la comanda completa amb el preu total
+          # Mostrem la comanda completa amb el preu total
         order.show()
 
 
 # Això fa que el programa comenci quan executem el fitxer
 if __name__ == "__main__":
     app = PrepareOrder()
+    # Mostrem les llistes de caixers i clients perquè se sàpiga quin DNI triar
+    print("Llista de caixers:")
+    CashierConverter().print(app.cashiers)
+    print("Llista de clients:")
+    CustomerConverter().print(app.customers)
     # Comencem a preparar la comanda
-    app.prepare_order()
-
-
-# Això fa que el programa comenci quan executem el fitxer
-if __name__ == "__main__":
-    app = PrepareOrder()
-    # Mostrem per pantalla les llistes de caixers, clients i productes
-    # CashierConverter().print(app.cashiers)
-    # CustomerConverter().print(app.customers)
-    # ProductConverter().print(app.products)
-        # Comencem a preparar la comanda
     app.prepare_order()
